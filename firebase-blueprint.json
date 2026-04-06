@@ -1,0 +1,71 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user information and role.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Unique user ID from Firebase Auth." },
+        "email": { "type": "string", "format": "email", "description": "User's email address." },
+        "displayName": { "type": "string", "description": "User's full name." },
+        "role": { "type": "string", "enum": ["student", "parent", "tutor", "admin"], "description": "User's role in the system." },
+        "photoURL": { "type": "string", "format": "uri", "description": "URL to user's profile picture." },
+        "bio": { "type": "string", "description": "User's biography (especially for tutors)." },
+        "subjects": { "type": "array", "items": { "type": "string" }, "description": "Subjects taught by the tutor." },
+        "pricePerHour": { "type": "number", "description": "Tutor's hourly rate." },
+        "isVerified": { "type": "boolean", "description": "Whether the tutor is verified." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the profile was created." }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "A learning course offered by a tutor.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "tutorId": { "type": "string", "description": "UID of the tutor offering the course." },
+        "subject": { "type": "string" },
+        "price": { "type": "number" },
+        "rating": { "type": "number" },
+        "studentCount": { "type": "integer" },
+        "thumbnailUrl": { "type": "string", "format": "uri" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "tutorId", "subject", "price", "createdAt"]
+    },
+    "Session": {
+      "title": "Session",
+      "description": "A tutoring session booking.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string", "description": "UID of the student." },
+        "tutorId": { "type": "string", "description": "UID of the tutor." },
+        "courseId": { "type": "string", "description": "ID of the course (optional)." },
+        "startTime": { "type": "string", "format": "date-time" },
+        "endTime": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "completed", "cancelled"] },
+        "meetingUrl": { "type": "string", "format": "uri" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "tutorId", "startTime", "endTime", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "UserProfile",
+      "description": "User profiles indexed by UID."
+    },
+    "/courses/{courseId}": {
+      "schema": "Course",
+      "description": "Available courses."
+    },
+    "/sessions/{sessionId}": {
+      "schema": "Session",
+      "description": "Tutoring session bookings."
+    }
+  }
+}
